@@ -1,0 +1,13 @@
+2026-Dec-17 07:37:11.296868     8:8     ERROR   NRT:nrt_execute_repeat                      Supports for loops on the host is deprecated
+2026-Dec-17 07:37:11.298017     8:8     ERROR   NRT:nrt_execute_repeat                      Supports for loops on the host is deprecated
+==============================================================================
+nrt_execute vs nrt_execute_repeat on the same model and tensor sets
+versions: {"python": "3.12.3", "numpy": "2.5.5", "nki": "0.8.0+44686950052.g5b291982", "neuronx-cc": "2.29.16866.0+afdc7c06", "nrtpy": "2.36.8+bc66b3e0", "libnrt": "libnrt.so.2.36.8.0"}
+==============================================================================
+nrt_execute(model, in, out)            -> status 0 (NRT_SUCCESS), output[0,0] = 1.0 (expected 1.0)
+nrt_execute_repeat(model, in, out,  1) -> status 0 (NRT_SUCCESS)
+nrt_execute_repeat(model, in, out,  2) -> status 2 (NRT_INVALID)
+nrt_execute_repeat(model, in, out, 10) -> status 2 (NRT_INVALID)
+nrt_execute again afterwards           -> status 0 (NRT_SUCCESS)
+
+VERDICT: REPRODUCED -- nrt_execute works; nrt_execute_repeat fails for repeat_count [2, 10]
